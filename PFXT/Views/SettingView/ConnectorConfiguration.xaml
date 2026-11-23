@@ -1,0 +1,271 @@
+﻿<Page x:Class="PFXT.Views.SettingView.ConnectorConfiguration"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:PFXT.Views.SettingView"
+      xmlns:capsule="clr-namespace:PFXT.Controls"
+      xmlns:vm="clr-namespace:PFXT.ViewModels.SettingVms"
+      mc:Ignorable="d"
+      Title="ConnectorConfiguration" MinHeight="450" Width="600">
+    
+    <Page.DataContext>
+        <vm:ConnectorConfigurationVm></vm:ConnectorConfigurationVm>
+    </Page.DataContext>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition ></RowDefinition>
+        </Grid.RowDefinitions>
+        <Border
+            BorderBrush="Aqua"
+            BorderThickness="0,0,0,2">
+            <TextBlock 
+                Margin="0,0,0,4"
+                Text="连接主机或虚拟机"></TextBlock>
+        </Border>
+        <Border
+            Margin="0,10"
+            Grid.Row="1">
+            <Grid
+                Margin="15,0">
+                <!-- <Grid.ColumnDefinitions> -->
+                <!--     <ColumnDefinition Width="Auto"></ColumnDefinition> -->
+                <!--     <ColumnDefinition Width="Auto"></ColumnDefinition> -->
+                <!-- </Grid.ColumnDefinitions> -->
+                <Button
+                    Command="{Binding AddIpAddrCommand}"
+                    HorizontalAlignment="Right"
+                    Cursor="Hand"
+                    Content="新增连接">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border
+                                CornerRadius="6"
+                                Padding="4,6"
+                                BorderBrush="AntiqueWhite"
+                                BorderThickness="1">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#00e618"></Setter>
+                                        
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#00b513"></Setter>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="18"
+                                        Height="18">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="/Assets/Image/other/add_white.png"></ImageBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="White"
+                                        Text="{TemplateBinding Content}"></TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Border>
+        <Border
+            Grid.Row="2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                
+                <Border>
+                    <ItemsControl
+                        ItemsSource="{Binding NavTop}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4"></UniformGrid>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Background="{Binding Value}">
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        Text="{Binding Key}"></TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+                <Grid
+                    Grid.Row="1">
+                    <Border>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl
+                                ItemsSource="{Binding IpPool}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            BorderBrush="Black"
+                                            BorderThickness="0,0,0,1"
+                                            Height="30">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="Transparent"></Setter>
+                                                    
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#eeeeee"></Setter>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition></ColumnDefinition>
+                                                    <ColumnDefinition></ColumnDefinition>
+                                                    <ColumnDefinition></ColumnDefinition>
+                                                    <ColumnDefinition></ColumnDefinition>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    Padding="5"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    VerticalAlignment="Center"
+                                                    Text="zhangs"></TextBlock>
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"
+                                                    Text="1.1.1.1"
+                                                    Grid.Column="1"></TextBlock>
+                                                <capsule:Capsules
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"
+                                                    Grid.Column="2"></capsule:Capsules>
+                                                <Grid
+                                                    HorizontalAlignment="Center"
+                                                    Grid.Column="3">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                                        <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                                        <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Button
+                                                        ToolTip="测试连接"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center"
+                                                        Content="btn">
+                                                        <Button.Template>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border
+                                                                    Padding="6,2"
+                                                                    CornerRadius="2,0,0,2">
+                                                                    <Border.Style>
+                                                                        <Style TargetType="Border">
+                                                                            <Setter Property="Background" Value="#00e618"></Setter>
+                                                                            
+                                                                            <Style.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter Property="Background" Value="#00b513"></Setter>
+                                                                                </Trigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Border.Style>
+                                                                    <!-- <StackPanel Orientation="Horizontal"> -->
+                                                                        <!-- <Border -->
+                                                                        <!--     Height="18" -->
+                                                                        <!--     Width="18"> -->
+                                                                        <!--     <Border.Background> -->
+                                                                        <!--         <ImageBrush ImageSource="/Assets/Image/other/power_red.png"></ImageBrush> -->
+                                                                        <!--     </Border.Background> -->
+                                                                        <!-- </Border> -->
+                                                                        <TextBlock
+                                                                            VerticalAlignment="Center"
+                                                                            Foreground="White"
+                                                                            Text="测试"></TextBlock>
+                                                                    <!-- </StackPanel> -->
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Button.Template>
+                                                    </Button>
+                                                    <Button
+                                                        ToolTip="修改连接"
+                                                        Grid.Column="1"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center"
+                                                        Content="btn">
+                                                        <Button.Template>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border
+                                                                    Padding="6,2">
+                                                                    <Border.Style>
+                                                                        <Style TargetType="Border">
+                                                                            <Setter Property="Background" Value="#4169f7"></Setter>
+                                                                            
+                                                                            <Style.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter Property="Background" Value="#3452bd"></Setter>
+                                                                                </Trigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Border.Style>
+                                                                        <TextBlock
+                                                                            VerticalAlignment="Center"
+                                                                            Foreground="White"
+                                                                            Text="修改"></TextBlock>
+                                                                    <!-- </StackPanel> -->
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Button.Template>
+                                                    </Button>
+                                                    <Button
+                                                        ToolTip="删除连接"
+                                                        Grid.Column="2"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center"
+                                                        Content="btn">
+                                                        <Button.Template>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border
+                                                                    Padding="6,2"
+                                                                    CornerRadius="0,2,2,0">
+                                                                    <Border.Style>
+                                                                        <Style TargetType="Border">
+                                                                            <Setter Property="Background" Value="#c7ff0000"></Setter>
+                                                                            
+                                                                            <Style.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter Property="Background" Value="#c70000"></Setter>
+                                                                                </Trigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Border.Style>
+                                                                        <TextBlock
+                                                                            VerticalAlignment="Center"
+                                                                            Foreground="White"
+                                                                            Text="删除"></TextBlock>
+                                                                    <!-- </StackPanel> -->
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Button.Template>
+                                                    </Button>
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

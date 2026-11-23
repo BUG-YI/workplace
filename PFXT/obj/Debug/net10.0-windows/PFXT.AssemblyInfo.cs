@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PFXT")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cce206331158538e5461899991a1682714b03ae0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6fdd08e8d9d27b84a94db62072cc0ab45c3b0656")]
 [assembly: System.Reflection.AssemblyProductAttribute("PFXT")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PFXT")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

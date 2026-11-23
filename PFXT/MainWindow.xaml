@@ -4,9 +4,294 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PFXT"
+        xmlns:vm="clr-namespace:PFXT.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        WindowStyle="None"
+        AllowsTransparency="True"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        Icon="Assets/Image/PFXT.png"
+        Title="评分系统" Height="600" Width="1000">
+    <Window.DataContext>
+        <vm:MainWindowVm></vm:MainWindowVm>
+    </Window.DataContext>
+    <Border
+        Background="White"
+        CornerRadius="8">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid>
+                <Border
+                    CornerRadius="8,8,0,0"
+                    MouseLeftButtonDown="MoveWindow"
+                    Height="50"
+                    Background="#7f30cd00">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="140"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel
+                            Orientation="Horizontal">
+                            <Border
+                                CornerRadius="6"
+                                Margin="25,0,0,0"
+                                HorizontalAlignment="Left"
+                                Width="40"
+                                Height="40">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="Assets/Image/PFXT.png"></ImageBrush>
+                                </Border.Background>
+                            </Border>
+                            <TextBlock 
+                                Margin="10,0"
+                                VerticalAlignment="Center"
+                                FontSize="18"
+                                FontFamily="STXinwei"
+                                FontWeight="Bold"
+                                Text="评分系统"></TextBlock>
+                        </StackPanel>
+                        <Border
+                            Grid.Column="2">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition></ColumnDefinition>
+                                    <ColumnDefinition></ColumnDefinition>
+                                    <ColumnDefinition></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Border
+                                    MouseLeftButtonDown="MinWindow"
+                                    Padding="8,0"
+                                    Grid.Column="1">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="Transparent"></Setter>
+                                            
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver"  Value="True">
+                                                    <Setter Property="Opacity" Value=".7"></Setter>
+                                                    <Setter Property="Background" Value="#d6d6d6"></Setter>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Image Source="/Assets/Image/other/min_window.png"></Image>
+                                </Border>
+                                <Border
+                                    CornerRadius="0,8,0,0"
+                                    MouseLeftButtonDown="CloseMainWindow"
+                                    Padding="12"
+                                    Grid.Column="2">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="Transparent"></Setter>
+                                    
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="red"></Setter>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Grid>
+                                        <Image Source="Assets/Image/other/black_close.png"></Image>
+                                        <Image x:Name="MainClose" Source="Assets/Image/other/white_close.png">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Setter Property="Opacity" Value="0"></Setter>
+                                                    
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsMouseOver,RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+                                                            <Setter Property="Opacity" Value="1"></Setter>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Grid
+                Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                
+                <ScrollViewer
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Hidden">
+                    <Border
+                        CornerRadius="0,0,0,8"
+                        Background="#6bebebeb">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            
+                            <Border
+                                BorderBrush="Bisque"
+                                BorderThickness="0,0,0,1">
+                                <Grid 
+                                    Height="30"
+                                    Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                        <ColumnDefinition></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <Border
+                                        Padding="8,0">
+                                        <TextBlock 
+                                            FontSize="18"
+                                            VerticalAlignment="Center"
+                                            Text="学期1"></TextBlock>
+                                    </Border>
+                                    <Border
+                                        MouseLeftButtonDown="FlushProjectList"
+                                        Margin="0,0,10,0"
+                                        Width="17"
+                                        Height="17"
+                                        HorizontalAlignment="Right"
+                                        ToolTip="刷新"
+                                        Cursor="Hand"
+                                        Grid.Column="1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background">
+                                                    <Setter.Value>
+                                                        <ImageBrush ImageSource="Assets/Image/other/reset.png"></ImageBrush>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background">
+                                                            <Setter.Value>
+                                                                <ImageBrush ImageSource="Assets/Image/other/reset_green.png"></ImageBrush>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                            <ItemsControl
+                                Width="174"
+                                Grid.Row="1"
+                                ItemsSource="{Binding Sidebar}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Cursor="Hand"
+                                            Width="170"
+                                            Padding="2"
+                                            CornerRadius="0"
+                                            Margin="2"
+                                            MinHeight="30">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition></RowDefinition>
+                                                    <RowDefinition Height="Auto"></RowDefinition>
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition></ColumnDefinition>
+                                                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    MouseLeftButtonDown="ShowTasksInfo"
+                                                    Padding="10,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    ToolTip="{Binding Name}"
+                                                    Text="{Binding Name}">
+                                                </TextBlock>
+                                                <Border
+                                                    Visibility="Collapsed"
+                                                    Cursor="Hand"
+                                                    MouseLeftButtonDown="ClickExpend"
+                                                    Grid.Row="0"
+                                                    ToolTip="展开"
+                                                    Margin="0,0,3,0"
+                                                    Width="20"
+                                                    Grid.Column="1">
+                                                    <Image Source="Assets/Image/other/down.png"></Image>
+                                                </Border>
+                                                <Border
+                                                    x:Name="ShowBorder"
+                                                    Visibility="Collapsed"
+                                                    Grid.Column="0"
+                                                    Grid.ColumnSpan="2"
+                                                    Grid.Row="1">
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </Border>
+                </ScrollViewer>
+                <Button
+                    Click="ShowSettingW"
+                    Height="40"
+                    Grid.Row="1"
+                    Grid.Column="0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border
+                                Cursor="Hand"
+                                CornerRadius="0,0,0,8"
+                                x:Name="settingBorder"
+                                Background="#1eb5b5b5">
+                                <StackPanel
+                                    Orientation="Horizontal">
+                                    <Image
+                                        x:Name="settingImage"
+                                        Margin="8,0"
+                                        Height="18"
+                                        Width="18"
+                                        Source="Assets/Image/other/setting.png"></Image>
+                                    <TextBlock
+                                        x:Name="settingText"
+                                        FontSize="15"
+                                        VerticalAlignment="Center"
+                                        Text="设置"></TextBlock>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="settingText" Property="Foreground" Value="#008002"></Setter>
+                                    <Setter TargetName="settingBorder" Property="Background" Value="#7cb5b5b5"></Setter>
+                                    <Setter TargetName="settingImage" Property="Source" Value="/Assets/Image/other/setting_green.png"></Setter>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <Frame
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Grid.Column="1"
+                    Visibility="Visible"
+                    NavigationUIVisibility="Hidden"
+                    x:Name="MainContent">
+                </Frame>
+            </Grid>
+        </Grid>
+    </Border>
 </Window>

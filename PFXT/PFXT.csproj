@@ -8,4 +8,15 @@
         <UseWPF>true</UseWPF>
     </PropertyGroup>
 
+    <ItemGroup>
+        <!-- 将 Assets 文件夹及其所有子文件夹下的所有图片，作为资源打包 -->
+        <Resource Include="Assets\**\*.png" />
+        <Resource Include="Assets\**\*.jpg" />
+        <Resource Include="Assets\**\*.gif" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
+    </ItemGroup>
 </Project>
