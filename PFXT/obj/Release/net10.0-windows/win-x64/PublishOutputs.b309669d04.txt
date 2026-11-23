@@ -1,0 +1,8 @@
+D:\WorkPlace\Rider\publish\PFXT\PFXT.pdb
+D:\WorkPlace\Rider\publish\PFXT\D3DCompiler_47_cor3.dll
+D:\WorkPlace\Rider\publish\PFXT\PenImc_cor3.dll
+D:\WorkPlace\Rider\publish\PFXT\PresentationNative_cor3.dll
+D:\WorkPlace\Rider\publish\PFXT\vcruntime140_cor3.dll
+D:\WorkPlace\Rider\publish\PFXT\wpfgfx_cor3.dll
+D:\WorkPlace\Rider\publish\PFXT\e_sqlite3.dll
+D:\WorkPlace\Rider\publish\PFXT\PFXT.exe
