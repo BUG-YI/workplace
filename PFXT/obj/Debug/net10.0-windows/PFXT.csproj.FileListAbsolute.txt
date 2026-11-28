@@ -71,3 +71,5 @@ D:\WorkPlace\Rider\PFXT\PFXT\obj\Debug\net10.0-windows\Views\SettingView\Setting
 D:\WorkPlace\Rider\PFXT\PFXT\obj\Debug\net10.0-windows\Views\SettingView\SettingsWindow.baml
 D:\WorkPlace\Rider\PFXT\PFXT\obj\Debug\net10.0-windows\Views\SettingView\ConnectorConfiguration.g.cs
 D:\WorkPlace\Rider\PFXT\PFXT\obj\Debug\net10.0-windows\Views\SettingView\ConnectorConfiguration.baml
+D:\WorkPlace\Rider\PFXT\PFXT\bin\Debug\net10.0-windows\BouncyCastle.Cryptography.dll
+D:\WorkPlace\Rider\PFXT\PFXT\bin\Debug\net10.0-windows\Renci.SshNet.dll

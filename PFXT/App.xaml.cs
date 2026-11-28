@@ -24,14 +24,14 @@ public partial class App : Application
         };
         
         base.OnStartup(e);
-        using (var db = new DbConfiguration())
-        {
-            db.Database.EnsureCreated();
-        }
-
-        using (var sdb = new SettingsConfigurationD())
-        {
-            sdb.Database.EnsureCreated();
-        }
+        // using (var db = new DbConfiguration())
+        // {
+        //     db.Database.EnsureCreated();
+        // }
+        //
+        // using (var sdb = new SettingsConfigurationD())
+        // {
+        //     sdb.Database.EnsureCreated();
+        // }
     }
 }

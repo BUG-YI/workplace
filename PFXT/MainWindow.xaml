@@ -291,6 +291,34 @@
                     NavigationUIVisibility="Hidden"
                     x:Name="MainContent">
                 </Frame>
+                <Border
+                    x:Name="StartInfo"
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Grid.Column="1">
+                    <StackPanel
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
+                        <TextBlock
+                            FontSize="30"
+                            FontWeight="Bold"
+                            Opacity=".2"
+                            Text="点击左侧任务，加入学习吧！"></TextBlock>
+                        <TextBlock
+                            Margin="0,20"
+                            Opacity=".07"
+                            HorizontalAlignment="Center"
+                            Text="永远记住，实践是检验真理的唯一标准。"></TextBlock>
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Opacity=".07"
+                            Text="加油吧！学弟学妹们"></TextBlock>
+                        <TextBlock
+                            Opacity=".07"
+                            Text="—— 小陈学长"
+                            HorizontalAlignment="Right"></TextBlock>
+                    </StackPanel>
+                </Border>
             </Grid>
         </Grid>
     </Border>

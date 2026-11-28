@@ -13,6 +13,69 @@
         <vm:ConnectorConfigurationVm></vm:ConnectorConfigurationVm>
     </Page.DataContext>
     
+    <Page.Resources>
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Tag" Value="eg: Windows 10"></Setter>
+            <Setter Property="MinHeight" Value="30"></Setter>
+            <Setter Property="Padding" Value="9,0"></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border
+                            CornerRadius="8"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              VerticalAlignment="Center"/>
+                                <TextBlock
+                                    x:Name="tb"
+                                    Visibility="Collapsed"
+                                    Margin="4,0"
+                                    Padding="{TemplateBinding Padding}"
+                                    VerticalAlignment="Center"
+                                    Foreground="Gray"
+                                    Opacity=".6"
+                                    Text="{TemplateBinding Tag}"></TextBlock>
+                            </Grid>
+                        </Border>
+                        
+                        <ControlTemplate.Triggers>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="Text" Value=""></Condition>
+                                    <!-- <Condition Property="IsKeyboardFocused" Value="False"></Condition> -->
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="tb" Property="Visibility" Value="Visible"></Setter>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="Btn" TargetType="Button">
+            <Setter Property="Content" Value="cancel"></Setter>
+            <Setter Property="Background" Value="OrangeRed"></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Margin="6,4"
+                            CornerRadius="4"
+                            Background="{TemplateBinding Background}">
+                            <TextBlock
+                                Padding="8,4"
+                                Foreground="White"
+                                Text="{TemplateBinding Content}"></TextBlock>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"></RowDefinition>
@@ -27,6 +90,120 @@
                 Text="连接主机或虚拟机"></TextBlock>
         </Border>
         <Border
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Visibility="{Binding ShowAddControl}"
+            Padding="12"
+            CornerRadius="12"
+            Panel.ZIndex="999"
+            Background="#e7e7e7"
+            Width="540"
+            Grid.RowSpan="2"
+            Grid.Row="1">
+            <Border.Effect>
+                <DropShadowEffect
+                    Opacity=".4"
+                    ShadowDepth="2"
+                    BlurRadius="20"
+                    Direction="0"></DropShadowEffect>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <TextBlock
+                    FontSize="15"
+                    Text="新建连接"></TextBlock>
+                <ScrollViewer
+                    VerticalScrollBarVisibility="Auto"
+                    Grid.Row="1">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="4"
+                            Text="连接名称"></TextBlock>
+                        <TextBox
+                            Text="{Binding ConnData.Name, Mode=TwoWay}"
+                            MaxLength="32"
+                            Style="{StaticResource InputBox}"></TextBox>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Text="IP地址"
+                                Margin="4"></TextBlock>
+                            <TextBox
+                                Text="{Binding ConnData.Host, Mode=TwoWay}"
+                                MaxLength="16"
+                                Grid.Column="0"
+                                Grid.Row="1"
+                                Style="{StaticResource InputBox}"></TextBox>
+                            <TextBlock
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Text="端口"
+                                Margin="14,4"></TextBlock>
+                            <TextBox
+                                Text="{Binding ConnData.Port, Mode=TwoWay}"
+                                MaxLength="6"
+                                Margin="10,0,0,0"
+                                Grid.Column="1"
+                                Grid.Row="1"
+                                Style="{StaticResource InputBox}"></TextBox>
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Text="用户"
+                                Margin="4"></TextBlock>
+                            <TextBox
+                                Text="{Binding ConnData.Username, Mode=TwoWay}"
+                                Grid.Column="0"
+                                Grid.Row="3"
+                                Style="{StaticResource InputBox}"></TextBox>
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Text="密码"
+                                Margin="14,4"></TextBlock>
+                            <TextBox
+                                Text="{Binding ConnData.Passwd, Mode=TwoWay}"
+                                Margin="10,0,0,0"
+                                Grid.Column="1"
+                                Grid.Row="3"
+                                Style="{StaticResource InputBox}"></TextBox>
+                        </Grid>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                        <TextBlock
+                            Text="连接协议"
+                            Margin="4"></TextBlock>
+                        <CheckBox Content="Tcp"></CheckBox>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,0">
+                            <Button Command="{Binding TestConnCommand}" Style="{StaticResource Btn}" Background="LightGreen" Content="test"></Button>
+                            <Button Command="{Binding RunCommandCommand}" Style="{StaticResource Btn}"></Button>
+                            <Button Command="{Binding SaveConnCommand}" Style="{StaticResource Btn}" Background="CornflowerBlue" Content="save"></Button>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+        <Border
             Margin="0,10"
             Grid.Row="1">
             <Grid
@@ -35,8 +212,26 @@
                 <!--     <ColumnDefinition Width="Auto"></ColumnDefinition> -->
                 <!--     <ColumnDefinition Width="Auto"></ColumnDefinition> -->
                 <!-- </Grid.ColumnDefinitions> -->
+                <TextBlock
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Left"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    FontStyle="Oblique"
+                    Text="Connection Pool">
+                    <TextBlock.TextEffects>
+                        <TextEffect PositionStart="0" PositionCount="1" Foreground="#55ff00"></TextEffect>
+                    </TextBlock.TextEffects>
+                    <TextBlock.Effect>
+                        <DropShadowEffect
+                            Color="Gray"
+                            ShadowDepth="8"
+                            Direction="320"
+                            BlurRadius="4"></DropShadowEffect>
+                    </TextBlock.Effect>
+                </TextBlock>
                 <Button
-                    Command="{Binding AddIpAddrCommand}"
+                    Command="{Binding AddConnCommand}"
                     HorizontalAlignment="Right"
                     Cursor="Hand"
                     Content="新增连接">
@@ -90,7 +285,7 @@
                         ItemsSource="{Binding NavTop}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <UniformGrid Columns="4"></UniformGrid>
+                                <UniformGrid Columns="5"></UniformGrid>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -134,30 +329,50 @@
                                                     <ColumnDefinition></ColumnDefinition>
                                                     <ColumnDefinition></ColumnDefinition>
                                                     <ColumnDefinition></ColumnDefinition>
+                                                    <ColumnDefinition></ColumnDefinition>
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock
                                                     Padding="5"
                                                     TextTrimming="CharacterEllipsis"
                                                     VerticalAlignment="Center"
-                                                    Text="zhangs"></TextBlock>
+                                                    Text="{Binding Name}"></TextBlock>
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     HorizontalAlignment="Center"
-                                                    Text="1.1.1.1"
+                                                    Text="{Binding Host}"
                                                     Grid.Column="1"></TextBlock>
+                                                <StackPanel
+                                                    HorizontalAlignment="Center"
+                                                    Orientation="Horizontal"
+                                                    Grid.Column="2">
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Protocol}"></TextBlock>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Foreground="CornflowerBlue"
+                                                        Text="/"></TextBlock>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center"
+                                                        Text="{Binding Port}"></TextBlock>
+                                                </StackPanel>
                                                 <capsule:Capsules
                                                     VerticalAlignment="Center"
                                                     HorizontalAlignment="Center"
-                                                    Grid.Column="2"></capsule:Capsules>
+                                                    Grid.Column="3"></capsule:Capsules>
                                                 <Grid
                                                     HorizontalAlignment="Center"
-                                                    Grid.Column="3">
+                                                    Grid.Column="4">
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto"></ColumnDefinition>
                                                         <ColumnDefinition Width="Auto"></ColumnDefinition>
                                                         <ColumnDefinition Width="Auto"></ColumnDefinition>
                                                     </Grid.ColumnDefinitions>
                                                     <Button
+                                                        Command="{Binding DataContext.TestConnCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}"
                                                         ToolTip="测试连接"
                                                         VerticalAlignment="Center"
                                                         HorizontalAlignment="Center"
@@ -196,6 +411,8 @@
                                                         </Button.Template>
                                                     </Button>
                                                     <Button
+                                                        Command="{Binding DataContext.ChangeConnCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}"
                                                         ToolTip="修改连接"
                                                         Grid.Column="1"
                                                         VerticalAlignment="Center"
@@ -226,6 +443,8 @@
                                                         </Button.Template>
                                                     </Button>
                                                     <Button
+                                                        Command="{Binding DataContext.DelConnCommand,RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}"
                                                         ToolTip="删除连接"
                                                         Grid.Column="2"
                                                         VerticalAlignment="Center"

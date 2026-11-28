@@ -28,12 +28,15 @@
         <Grid
             Background="#a3f4f2f2">
             <ItemsControl
+                AlternationCount="10"
                 ItemsSource="{Binding NavList}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button
+                            Command="{Binding DataContext.ChangePageCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                            CommandParameter="{Binding Key}"
                             Cursor="Hand"
-                            Click="ShowSettingPage"
+                            Tag="{Binding Key}"
                             Margin="0,2"
                             Height="30">
                             <Button.Template>
@@ -56,13 +59,13 @@
                                             Height="18"
                                             Width="18">
                                             <Border.Background>
-                                                <ImageBrush ImageSource="{Binding Value}"></ImageBrush>
+                                                <ImageBrush ImageSource="{Binding Value[1]}"></ImageBrush>
                                             </Border.Background>
                                         </Border>
                                         <TextBlock
                                             Margin="0,0,8,0"
                                             VerticalAlignment="Center"
-                                            Text="{Binding Key}"></TextBlock>
+                                            Text="{Binding Value[0]}"></TextBlock>
                                     </StackPanel>
                                 </ControlTemplate>
                             </Button.Template>
@@ -71,10 +74,19 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </Grid>
-        <Frame
-            NavigationUIVisibility="Hidden"
-            Padding="10"
-            Grid.Column="1"
-            x:Name="SettingPageShow"></Frame>
+        <Grid
+            Grid.Column="1">
+            <Frame
+                Visibility="{Binding Page1}"
+                NavigationUIVisibility="Hidden"
+                Padding="10"
+                x:Name="SettingPageShow"></Frame>
+            <TextBlock
+                Visibility="{Binding Page2}"
+                Text="setting"></TextBlock>
+            <TextBlock
+                Visibility="{Binding Page3}"
+                Text="log"></TextBlock>
+        </Grid>
     </Grid>
 </Window>

@@ -53,6 +53,10 @@
             "Microsoft.EntityFrameworkCore.Sqlite": {
               "target": "Package",
               "version": "[10.0.14, )"
+            },
+            "SSH.NET": {
+              "target": "Package",
+              "version": "[2026.0.1, )"
             }
           },
           "imports": [

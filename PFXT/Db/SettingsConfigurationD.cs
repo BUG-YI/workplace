@@ -2,12 +2,14 @@
 using System.IO;
 using Microsoft.EntityFrameworkCore;
 using PFXT.Models.SettingsM;
+using PFXT.Models.Tools;
 
 namespace PFXT.Db;
 
 public class SettingsConfigurationD:DbContext
 {
     public DbSet<SettingM> SettingMs { get; set; }
+    public DbSet<SSHConnM> ConnectionPool { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

@@ -94,6 +94,7 @@ public partial class MainWindow : Window
             {
                 if (DataContext is MainWindowVm vm)
                 {
+                    StartInfo.Visibility = Visibility.Collapsed;
                     vm.TaskVm.LoadDataCommand.Execute((m.Uuid,m.Name));
                     MainContent.Navigate(new TaskDetailPage
                     {
@@ -103,7 +104,6 @@ public partial class MainWindow : Window
                 }
             }
         }
-
     }
 
     private void ShowSettingW(object sender, RoutedEventArgs e)

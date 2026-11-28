@@ -38,8 +38,6 @@ public partial class TaskVm:ObservableObject
             {
                 return;
             }
-
-            Console.WriteLine(n);
             await using var db = new DbConfiguration();
             Project = n;
             _uuid = u!;
